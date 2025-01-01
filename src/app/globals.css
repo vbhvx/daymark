@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colours are space-separated RGB so Tailwind can apply alpha. Chart steps come from the
+   validated reference palette: blue sequential ramp, status good/warning/critical. */
+:root {
+  color-scheme: light;
+  --page: 245 244 240;
+  --card: 255 255 255;
+  --line: 230 228 222;
+  --ink: 25 25 25;
+  --muted: 102 102 102;
+  --faint: 150 148 142;
+  --accent: 37 125 224;      /* blue 450 */
+  --accent-soft: 132 185 243; /* blue 250 */
+  --track: 239 239 239;
+  --good: 0 108 16;          /* success text green */
+  --warn: 166 104 0;         /* darkened warning for text on light */
+  --bad: 196 43 44;
+  --heat-0: #efefef;
+  --heat-1: #cce3fd;
+  --heat-2: #84b9f3;
+  --heat-3: #338ced;
+  --heat-4: #1b64be;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: 17 17 17;
+    --card: 25 25 25;
+    --line: 46 46 46;
+    --ink: 239 239 239;
+    --muted: 156 156 156;
+    --faint: 112 112 112;
+    --accent: 51 140 237;      /* blue 400 */
+    --accent-soft: 23 87 172;  /* blue 600 */
+    --track: 56 56 56;
+    --good: 10 172 35;
+    --warn: 251 179 21;
+    --bad: 235 98 99;
+    --heat-0: #2a2a2a;
+    --heat-1: #0e3d7e;
+    --heat-2: #1757ac;
+    --heat-3: #257de0;
+    --heat-4: #6aabf1;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Hover tooltips: any element with data-tip shows it on hover or keyboard focus. */
+[data-tip] {
+  position: relative;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: pre;
+  z-index: 20;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  background: rgb(var(--ink));
+  color: rgb(var(--card));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .grow-x {
+    animation: grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: left;
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
